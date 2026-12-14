@@ -1,0 +1,146 @@
+{
+  "profile": "20261213-r12",
+  "directories": [
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "net/ddns-go"
+    },
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "net/frp"
+    },
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "net/xray-core"
+    },
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "net/openlist"
+    },
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "net/tailscale"
+    },
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "net/zerotier"
+    },
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "net/sqm-scripts"
+    },
+    {
+      "source": "packages-updates",
+      "target": "packages",
+      "path": "lang/golang/golang1.27"
+    },
+    {
+      "source": "passwall",
+      "source_path": "luci-app-passwall",
+      "target": "luci",
+      "path": "applications/luci-app-passwall"
+    },
+    {
+      "source": "homeproxy",
+      "source_path": ".",
+      "target": "luci",
+      "path": "applications/luci-app-homeproxy"
+    },
+    {
+      "source": "argon",
+      "source_path": ".",
+      "target": "luci",
+      "path": "themes/luci-theme-argon"
+    },
+    {
+      "source": "packages-miniupnpd",
+      "target": "packages",
+      "path": "net/miniupnpd"
+    }
+  ],
+  "expected_versions": {
+    "bandix": "0.12.12-r1",
+    "luci-app-bandix": "0.12.12-r5",
+    "adguardhome": "1.0.2-r1",
+    "dae": "2026.12.05-r1",
+    "daed": "2026.12.05-r1",
+    "luci-app-daede": "1.16.2-r1",
+    "ddns-go": "6.18.2-r1",
+    "ddns-scripts": "2.8.7-r1",
+    "ddns-scripts-services": "2.8.7-r1",
+    "frpc": "0.72.1-r1",
+    "frps": "0.72.1-r1",
+    "luci-app-openclash": "0.48.002",
+    "luci-app-passwall": "26.12.1-r1",
+    "mihomo-meta": "1.19.35",
+    "xray-core": "26.11.9-r1",
+    "openlist": "4.2.10-r1",
+    "tailscale": "1.106.5-r1",
+    "zerotier": "1.16.2-r1",
+    "openvpn-openssl": "2.7.10-r1",
+    "miniupnpd-nftables": "2.3.12-r1",
+    "sqm-scripts": "1.8.0-r1",
+    "honk": "0.1.0_beta7-r1",
+    "luci-app-honk": "2026.10.29-r1",
+    "luci-lib-daeuniverse": "2026.10.29-r1",
+    "appfilter": "7.0.2-r2",
+    "luci-app-oaf": "7.0-r2",
+    "kmod-oaf": "6.12.121-r1",
+    "luci-theme-maofan": "1.3.0-r1",
+    "luci-app-maofan": "1.3.0-r1",
+    "maofan-data": "1.3.0-r1",
+    "maofan-stun": "1.3.0-r1",
+    "sing-box": "1.14.9-r1",
+    "shadowsocks-rust-sslocal": "1.25.0-r1",
+    "shadowsocks-rust-ssserver": "1.25.0-r1",
+    "smartdns": "48.5-r1",
+    "quickstart": "0.18.0-r1",
+    "luci-app-quickstart": "0.18.0-r1",
+    "luci-theme-argon": "3.2.1-r20261208"
+  },
+  "frozen_versions": {
+    "netdata": "1.38.1-r3",
+    "easytier-noweb": "2.7.0",
+    "dockerd": "29.6.1-r1",
+    "docker": "29.6.1-r1",
+    "samba4-server": "4.22.7-r3",
+    "luci-app-nikki": "1.26.2-r1"
+  },
+  "boot_fix": "Enable PassWall rc entry; keep upstream global proxy disabled; retain runtime settings on upgrade.",
+  "overlay_sha256": {
+    "overlays/packages/net/adguardhome/Makefile": "ac46f66ad1c9e21ac58c15ac180787427d973b33033214190880ee2b058cf049",
+    "overlays/packages/net/ddns-go/Makefile": "986cdd42681fb979f60f70d5f8956b9ef15809fb5b564a62b52e16f4cf708cf7",
+    "overlays/packages/net/frp/Makefile": "8b6a6990ba9499ee2b47364264956c0613d380b8829ff7c6eb4557330591796a",
+    "overlays/packages/net/openlist/Makefile": "e223e78a872df7fdb519f919244f024e601d734b8e76d511481f3bcee89f5f9b",
+    "overlays/packages/net/tailscale/Makefile": "55d6f9735a7431fe8e05e40a325e65f8f8f1dbf840f1f8cf110374ff0fd85489",
+    "overlays/packages/net/xray-core/Makefile": "2fc4340f04827a1bdf01b7dc63f40cf9b6aa3636905162ef6000f15878dadcbf",
+    "overlays/nikki/mihomo-meta/Makefile": "13ffa7c63e756ab41c274b09332ee5c81d4bc74f47a421ead971bdd3cb32c663",
+    "overlays/packages/lang/golang/golang1.27/Makefile": "108138308e7c8d39729b3802a1c7697b19fa061d9376b8f7937e49f71b7288e1",
+    "overlays/packages/net/miniupnpd/Makefile": "7cbd0689c02d706c6a9df08e45ca3b93e3435a7689adbd5853191273dc22b0e1",
+    "overlays/packages/net/miniupnpd/patches/999-natpmp-musl-random.patch": "1c2b8170b78dad59247686c06bd8e646b887b21a7e56e3f381633d5cabb61e55",
+    "overlays/packages/net/shadowsocks-rust/Makefile": "c6ed4ba9a0a430d345074fe3736d613ae81334fc35f85d1a89e170a06b6a7335",
+    "overlays/packages/net/sing-box/Makefile": "732573b5da747c2fc7626e22832db4830e752ed86f9a11f716f10c1e009c22f2",
+    "overlays/packages/lang/rust/Makefile": "dbc4e2d9aa8ff0886a0060d55778c179667bef24697b18ec05f8865c11e898b8"
+  },
+  "host_toolchains": {
+    "default": "unchanged Go 1.26",
+    "adguardhome": "Go 1.27.4",
+    "tailscale_note": "1.106.5 requires Go 1.27.4",
+    "openlist": "Go 1.27.4",
+    "tailscale": "Go 1.27.4",
+    "source": "packages-updates/lang/golang/golang1.27 + local 1.27.4 overlay",
+    "xray-core": "Go 1.27.4",
+    "dae": "Go 1.27.4 (pinned core module requires Go 1.27)",
+    "daed": "Go 1.27.4 (wing embeds the pinned DAE core)",
+    "sing-box": "Go 1.26 (upstream minimum), built with Go 1.27.4",
+    "shadowsocks-rust": "Rust 1.96.1 from the 25.12 packages feed",
+    "quickstart": "Go 1.26.11 pinned in the upstream backend module"
+  }
+}

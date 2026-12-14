@@ -1,0 +1,229 @@
+{
+  "core": {
+    "repository": {
+      "url": "https://github.com/immortalwrt/immortalwrt.git",
+      "commit": "718b8893212cf03a14e027f77668804df3d1949c"
+    },
+    "archive": "core-718b8893212cf03a14e027f77668804df3d1949c.tar.gz",
+    "bytes": 13253716,
+    "sha256": "14984e47f7454b966bbef74678274747c740ddb74a3893ac548eadee966837a5"
+  },
+  "packages": {
+    "repository": {
+      "url": "https://github.com/immortalwrt/packages.git",
+      "commit": "549197cb3be7e3c6ebd9bed6fe3723bdb8ab5e7e"
+    },
+    "archive": "packages-549197cb3be7e3c6ebd9bed6fe3723bdb8ab5e7e.tar.gz",
+    "bytes": 5206719,
+    "sha256": "a5544d2c0b98922b668d50e3b964b22574e43f5f297dc745b7f8cc6b6b8ac4ef"
+  },
+  "luci": {
+    "repository": {
+      "url": "https://github.com/immortalwrt/luci.git",
+      "commit": "4b4ebd805036409f37529d20c604cd795fa762b8"
+    },
+    "archive": "luci-4b4ebd805036409f37529d20c604cd795fa762b8.tar.gz",
+    "bytes": 28046785,
+    "sha256": "53582303f9c46ccb8b6d9d6a3312c0a61815d17260f543cc799099473be9f840"
+  },
+  "routing": {
+    "repository": {
+      "url": "https://github.com/openwrt/routing.git",
+      "commit": "e49d76035aafb85ddc993b59271d8c7ba56b5362"
+    },
+    "archive": "routing-e49d76035aafb85ddc993b59271d8c7ba56b5362.tar.gz",
+    "bytes": 180707,
+    "sha256": "bfddca8dd6c1bb0a5c699dcebcb9b08e431bd3199983b03776142993d62b4ce2"
+  },
+  "daede": {
+    "repository": {
+      "url": "https://github.com/kenzok8/openwrt-daede.git",
+      "commit": "620cea519ac046be0655bc1d9fb7c46fa9711e64"
+    },
+    "archive": "daede-620cea519ac046be0655bc1d9fb7c46fa9711e64.tar.gz",
+    "bytes": 1182124,
+    "sha256": "f230866a5634d14ff34b932bce3588da2b715fbbc683f91a0d36eeaf730cbc1a"
+  },
+  "istore": {
+    "repository": {
+      "url": "https://github.com/istoreos/istore.git",
+      "commit": "a97ace34f2da358a015b094d326bba2697697f2e"
+    },
+    "archive": "istore-a97ace34f2da358a015b094d326bba2697697f2e.tar.gz",
+    "bytes": 1172010,
+    "sha256": "d0d0bf210e571fc941a3e829724e11f92068f3cce68c452b18d827769a28d479"
+  },
+  "nas-luci": {
+    "repository": {
+      "url": "https://github.com/linkease/nas-packages-luci.git",
+      "commit": "4b5cec731597b60b9644635ca72983655d2aa58f"
+    },
+    "archive": "nas-luci-4b5cec731597b60b9644635ca72983655d2aa58f.tar.gz",
+    "bytes": 4900746,
+    "sha256": "10fcaef8074b8bce06c94afb4ad5e286b4605cf09230dd24d4590a7e1380459c"
+  },
+  "nas-packages": {
+    "repository": {
+      "url": "https://github.com/linkease/nas-packages.git",
+      "commit": "a3f9f1053732101739fcd832f98f8c999f9e7476"
+    },
+    "archive": "nas-packages-a3f9f1053732101739fcd832f98f8c999f9e7476.tar.gz",
+    "bytes": 657516,
+    "sha256": "13c15f8794deaf7b8beb7cb57eabac88ab739d0fca38de6ee0e68d7dd3606f19"
+  },
+  "wrtbwmon-luci": {
+    "repository": {
+      "url": "https://github.com/brvphoenix/luci-app-wrtbwmon.git",
+      "commit": "f1b59b2309a0bc45511a1e7432c6c72f080a47d7"
+    },
+    "archive": "wrtbwmon-luci-f1b59b2309a0bc45511a1e7432c6c72f080a47d7.tar.gz",
+    "bytes": 255103,
+    "sha256": "2a2a7d8cef4a8ad632c96f8ad9e441a77d2aedbc1cc5600b66d07cf59026b324"
+  },
+  "bandix-luci": {
+    "repository": {
+      "url": "https://github.com/timsaya/luci-app-bandix.git",
+      "commit": "108369b8da05f01296a3ed0210a2ab60809712e5"
+    },
+    "archive": "bandix-luci-108369b8da05f01296a3ed0210a2ab60809712e5.tar.gz",
+    "bytes": 1303270,
+    "sha256": "17e3d2bc268fec9ff3e77be2ab191b8828ac66e3535ba4d8cdf8ba0c39786cfd"
+  },
+  "bandix-backend": {
+    "repository": {
+      "url": "https://github.com/timsaya/openwrt-bandix.git",
+      "commit": "0760d1f5b52d1a2317dfd171ab00fe6543a9a0c4"
+    },
+    "archive": "bandix-backend-0760d1f5b52d1a2317dfd171ab00fe6543a9a0c4.tar.gz",
+    "bytes": 13762,
+    "sha256": "d887451c2e5b9547488b796dbce91d5e525e0abf4ec0223ae02b7eeb04c38354"
+  },
+  "nikki": {
+    "repository": {
+      "url": "https://github.com/nikkinikki-org/OpenWrt-nikki.git",
+      "commit": "78e1a751d55ed0762811f054ee699049473da7b8",
+      "archive_sha256": "184c30bb6497666c6d14ffd9bf5bad436513a0b86cf82b922b8fccabaf6ec1e0"
+    },
+    "archive": "nikki-78e1a751d55ed0762811f054ee699049473da7b8.tar.gz",
+    "bytes": 106365,
+    "sha256": "184c30bb6497666c6d14ffd9bf5bad436513a0b86cf82b922b8fccabaf6ec1e0"
+  },
+  "wrtbwmon": {
+    "repository": {
+      "url": "https://github.com/brvphoenix/wrtbwmon.git",
+      "commit": "f82f9b393842d2113c3253a4902af50bfc757e1a",
+      "archive_sha256": "bea34a8d29e63ce9576c7ce83548f2c92646acf40f7e01b3da540101dd757f14"
+    },
+    "archive": "wrtbwmon-f82f9b393842d2113c3253a4902af50bfc757e1a.tar.gz",
+    "bytes": 8976,
+    "sha256": "bea34a8d29e63ce9576c7ce83548f2c92646acf40f7e01b3da540101dd757f14"
+  },
+  "poweroffdevice": {
+    "repository": {
+      "url": "https://github.com/sirpdboy/luci-app-poweroffdevice.git",
+      "commit": "8f53359c3234c7c398b846b5425f9b0b017c03ec"
+    },
+    "archive": "poweroffdevice-8f53359c3234c7c398b846b5425f9b0b017c03ec.tar.gz",
+    "bytes": 2556374,
+    "sha256": "c13ee22e1006c8ef7f2cc14b339c5e0e943947e6e2eafe7513bfb726abe7c162"
+  },
+  "partexp": {
+    "repository": {
+      "url": "https://github.com/sirpdboy/luci-app-partexp.git",
+      "commit": "ef79d6b8c7f1e4d476be55dabb4c34d5b7f334c5"
+    },
+    "archive": "partexp-ef79d6b8c7f1e4d476be55dabb4c34d5b7f334c5.tar.gz",
+    "bytes": 5293463,
+    "sha256": "f525ef1aa0f29b3d0593eb1390d07b6a1a4817abad7a8aa42ddda7d7498a059b"
+  },
+  "easytier": {
+    "repository": {
+      "url": "https://github.com/EasyTier/luci-app-easytier.git",
+      "commit": "9c51d3f8d2bfcefd039f2ff2354c6a7674293a06"
+    },
+    "archive": "easytier-9c51d3f8d2bfcefd039f2ff2354c6a7674293a06.tar.gz",
+    "bytes": 127811,
+    "sha256": "687920b3235b16939e14c9ff356edbbbcb8cf084856c3edceb74771b5efe628d"
+  },
+  "turboacc": {
+    "repository": {
+      "url": "https://github.com/chenmozhijin/turboacc.git",
+      "commit": "530092c532839efb96e9f328d34dbf3adff4b557"
+    },
+    "archive": "turboacc-530092c532839efb96e9f328d34dbf3adff4b557.tar.gz",
+    "bytes": 244755,
+    "sha256": "768c96192f603265b6f0b51a347de7a433fdabc58163ef378203018d2015ccc5"
+  },
+  "packages-updates": {
+    "repository": {
+      "url": "https://github.com/immortalwrt/packages.git",
+      "commit": "006a19cba079cd045fe6b4e8f19508347d0dcb9e"
+    },
+    "archive": "packages-updates-006a19cba079cd045fe6b4e8f19508347d0dcb9e.tar.gz",
+    "bytes": 5547638,
+    "sha256": "75fd025bcc82e91fd605af9521acc55232b547f4f2ef37a544a86d240b8943fa"
+  },
+  "oaf": {
+    "repository": {
+      "url": "https://github.com/destan19/OpenAppFilter.git",
+      "commit": "0814b87f57181ef238b9a21604c999e98de73cf2"
+    },
+    "archive": "oaf-0814b87f57181ef238b9a21604c999e98de73cf2.tar.gz",
+    "bytes": 686992,
+    "sha256": "6916e0de0372aa94ae9a573e4f56340a5a68ecd20bb5a0ac94bc3788a59ee67f"
+  },
+  "maofan": {
+    "repository": {
+      "url": "https://github.com/huladabang/luci-theme-maofan.git",
+      "commit": "721ab754242ca4e39cacb31aaa04b3aae6328709"
+    },
+    "archive": "maofan-721ab754242ca4e39cacb31aaa04b3aae6328709.tar.gz",
+    "bytes": 2726007,
+    "sha256": "4b6b49d9624bfde9fd77030596f0f6534eba541d9762c1cd8d064428070a4355"
+  },
+  "passwall": {
+    "repository": {
+      "url": "https://github.com/Openwrt-Passwall/openwrt-passwall.git",
+      "commit": "7b42a315d8cf94790cc2f6cac0db530f2ad6e453"
+    },
+    "archive": "passwall-7b42a315d8cf94790cc2f6cac0db530f2ad6e453.tar.gz",
+    "bytes": 921232,
+    "sha256": "8779f8b189a234ed7162a22ce47689c10a24b10d16ce29e5e2a166d1501fab8b"
+  },
+  "homeproxy": {
+    "repository": {
+      "url": "https://github.com/immortalwrt/homeproxy.git",
+      "commit": "fadaa676104f59ff6ace480a780a258d846d0aec"
+    },
+    "archive": "homeproxy-fadaa676104f59ff6ace480a780a258d846d0aec.tar.gz",
+    "bytes": 623334,
+    "sha256": "d962713203498add1eaaee44a0f6db52c7d643cea75b3867757a1bb107424d79"
+  },
+  "argon": {
+    "repository": {
+      "url": "https://github.com/jerrykuku/luci-theme-argon.git",
+      "commit": "2d62d7f50fbb7c2d9bac7c1065fed5b0661e0658"
+    },
+    "archive": "argon-2d62d7f50fbb7c2d9bac7c1065fed5b0661e0658.tar.gz",
+    "bytes": 10603244,
+    "sha256": "20d35843373b8b8eafc4bfad503764037897b4fa716a9ef081e6880ca409dbba"
+  },
+  "quickstart": {
+    "repository": {
+      "url": "https://github.com/istoreos/quickstart.git",
+      "commit": "96006d9c3930715ebae56ac8fdb0c1fc97370a6b"
+    },
+    "archive": "quickstart-96006d9c3930715ebae56ac8fdb0c1fc97370a6b.tar.gz",
+    "bytes": 8891927,
+    "sha256": "0fb4bdeb3c30b4da86b2f431ff1466e3ea13439febeb018d4096b6275975d66e"
+  },
+  "packages-miniupnpd": {
+    "repository": {
+      "url": "https://github.com/immortalwrt/packages.git",
+      "commit": "aac448d2694378962936c3f2b5cb5b45b68f489f"
+    },
+    "archive": "packages-miniupnpd-aac448d2694378962936c3f2b5cb5b45b68f489f.tar.gz",
+    "bytes": 6058474,
+    "sha256": "fb34bddbc404d6e8bffed93a85c0825502b09b197723a74722524d99368703aa"
+  }
+}

@@ -1,0 +1,64 @@
+diff --git a/target/linux/x86/64/config-6.12 b/target/linux/x86/64/config-6.12
+index 77646c0..e08a844 100644
+--- a/target/linux/x86/64/config-6.12
++++ b/target/linux/x86/64/config-6.12
+@@ -601,3 +601,15 @@ CONFIG_XEN_WDT=y
+ CONFIG_XEN_XENBUS_FRONTEND=y
+ CONFIG_XPS=y
+ CONFIG_ZONE_DMA32=y
++CONFIG_BPF=y
++CONFIG_BPF_SYSCALL=y
++CONFIG_BPF_JIT=y
++CONFIG_CGROUPS=y
++CONFIG_CGROUP_BPF=y
++CONFIG_SOCK_CGROUP_DATA=y
++CONFIG_DEBUG_INFO=y
++CONFIG_DEBUG_INFO_BTF=y
++CONFIG_BPF_EVENTS=y
++CONFIG_KPROBES=y
++CONFIG_PERF_EVENTS=y
++CONFIG_XDP_SOCKETS=y
+diff --git a/include/image.mk b/include/image.mk
+--- a/include/image.mk
++++ b/include/image.mk
+@@ -211,3 +211,4 @@
+ define Image/pad-to
+-	dd if=$(1) of=$(1).new bs=$(2) conv=sync
++	cp --sparse=always $(1) $(1).new
++	truncate -s %$(2) $(1).new
+ 	mv $(1).new $(1)
+
+--- a/include/image-commands.mk
++++ b/include/image-commands.mk
+@@ -472,7 +472,7 @@
+ endef
+ 
+ define Build/gzip
+-	$(STAGING_DIR_HOST)/bin/gzip -f -9n -c $@ $(1) > $@.new
++	$(if $(IMAGE_GZIP),$(IMAGE_GZIP),$(STAGING_DIR_HOST)/bin/gzip) -f -9n -c $@ $(1) > $@.new
+ 	@mv $@.new $@
+ endef
+ 
+@@ -480,7 +480,7 @@
+ 	@mkdir -p $@.tmp
+ 	@cp $@ $@.tmp/$(word 1,$(1))
+ 	$(if $(SOURCE_DATE_EPOCH),touch -hcd "@$(SOURCE_DATE_EPOCH)" $@.tmp/$(word 1,$(1)) $(word 2,$(1)))
+-	$(STAGING_DIR_HOST)/bin/gzip -f -9 -N -c $@.tmp/$(word 1,$(1)) $(word 2,$(1)) > $@.new
++	$(if $(IMAGE_GZIP),$(IMAGE_GZIP),$(STAGING_DIR_HOST)/bin/gzip) -f -9 -N -c $@.tmp/$(word 1,$(1)) $(word 2,$(1)) > $@.new
+ 	@mv $@.new $@
+ 	@rm -rf $@.tmp
+ endef
+diff --git a/package/kernel/linux/modules/netdevices.mk b/package/kernel/linux/modules/netdevices.mk
+index 4c86c9c..39e5d68 100644
+--- a/package/kernel/linux/modules/netdevices.mk
++++ b/package/kernel/linux/modules/netdevices.mk
+@@ -1240,7 +1240,8 @@ define KernelPackage/r8169
+     CONFIG_R8169 \
+     CONFIG_R8169_LEDS=y
+   FILES:=$(LINUX_DIR)/drivers/net/ethernet/realtek/r8169.ko
+-  AUTOLOAD:=$(call AutoProbe,r8169,1)
++  # Probe after the dedicated Realtek drivers, which share several PCI IDs.
++  AUTOLOAD:=$(call AutoLoad,80,r8169)
+   DEFAULT_VARIANT:=1
+ endef
+ 

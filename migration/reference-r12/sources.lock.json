@@ -1,0 +1,110 @@
+{
+  "baseline": "20261023-r4",
+  "version": "25.12.2",
+  "kernel": "6.12.121",
+  "repositories": {
+    "core": {
+      "url": "https://github.com/immortalwrt/immortalwrt.git",
+      "commit": "718b8893212cf03a14e027f77668804df3d1949c"
+    },
+    "packages": {
+      "url": "https://github.com/immortalwrt/packages.git",
+      "commit": "549197cb3be7e3c6ebd9bed6fe3723bdb8ab5e7e"
+    },
+    "luci": {
+      "url": "https://github.com/immortalwrt/luci.git",
+      "commit": "4b4ebd805036409f37529d20c604cd795fa762b8"
+    },
+    "routing": {
+      "url": "https://github.com/openwrt/routing.git",
+      "commit": "e49d76035aafb85ddc993b59271d8c7ba56b5362"
+    },
+    "daede": {
+      "url": "https://github.com/kenzok8/openwrt-daede.git",
+      "commit": "620cea519ac046be0655bc1d9fb7c46fa9711e64"
+    },
+    "istore": {
+      "url": "https://github.com/istoreos/istore.git",
+      "commit": "a97ace34f2da358a015b094d326bba2697697f2e"
+    },
+    "nas-luci": {
+      "url": "https://github.com/linkease/nas-packages-luci.git",
+      "commit": "4b5cec731597b60b9644635ca72983655d2aa58f"
+    },
+    "nas-packages": {
+      "url": "https://github.com/linkease/nas-packages.git",
+      "commit": "a3f9f1053732101739fcd832f98f8c999f9e7476"
+    },
+    "wrtbwmon-luci": {
+      "url": "https://github.com/brvphoenix/luci-app-wrtbwmon.git",
+      "commit": "f1b59b2309a0bc45511a1e7432c6c72f080a47d7"
+    },
+    "bandix-luci": {
+      "url": "https://github.com/timsaya/luci-app-bandix.git",
+      "commit": "108369b8da05f01296a3ed0210a2ab60809712e5"
+    },
+    "bandix-backend": {
+      "url": "https://github.com/timsaya/openwrt-bandix.git",
+      "commit": "0760d1f5b52d1a2317dfd171ab00fe6543a9a0c4"
+    },
+    "nikki": {
+      "url": "https://github.com/nikkinikki-org/OpenWrt-nikki.git",
+      "commit": "78e1a751d55ed0762811f054ee699049473da7b8",
+      "archive_sha256": "184c30bb6497666c6d14ffd9bf5bad436513a0b86cf82b922b8fccabaf6ec1e0"
+    },
+    "wrtbwmon": {
+      "url": "https://github.com/brvphoenix/wrtbwmon.git",
+      "commit": "f82f9b393842d2113c3253a4902af50bfc757e1a",
+      "archive_sha256": "bea34a8d29e63ce9576c7ce83548f2c92646acf40f7e01b3da540101dd757f14"
+    },
+    "poweroffdevice": {
+      "url": "https://github.com/sirpdboy/luci-app-poweroffdevice.git",
+      "commit": "8f53359c3234c7c398b846b5425f9b0b017c03ec"
+    },
+    "partexp": {
+      "url": "https://github.com/sirpdboy/luci-app-partexp.git",
+      "commit": "ef79d6b8c7f1e4d476be55dabb4c34d5b7f334c5"
+    },
+    "easytier": {
+      "url": "https://github.com/EasyTier/luci-app-easytier.git",
+      "commit": "9c51d3f8d2bfcefd039f2ff2354c6a7674293a06"
+    },
+    "turboacc": {
+      "url": "https://github.com/chenmozhijin/turboacc.git",
+      "commit": "530092c532839efb96e9f328d34dbf3adff4b557"
+    },
+    "packages-updates": {
+      "url": "https://github.com/immortalwrt/packages.git",
+      "commit": "006a19cba079cd045fe6b4e8f19508347d0dcb9e"
+    },
+    "oaf": {
+      "url": "https://github.com/destan19/OpenAppFilter.git",
+      "commit": "0814b87f57181ef238b9a21604c999e98de73cf2"
+    },
+    "maofan": {
+      "url": "https://github.com/huladabang/luci-theme-maofan.git",
+      "commit": "721ab754242ca4e39cacb31aaa04b3aae6328709"
+    },
+    "passwall": {
+      "url": "https://github.com/Openwrt-Passwall/openwrt-passwall.git",
+      "commit": "7b42a315d8cf94790cc2f6cac0db530f2ad6e453"
+    },
+    "homeproxy": {
+      "url": "https://github.com/immortalwrt/homeproxy.git",
+      "commit": "fadaa676104f59ff6ace480a780a258d846d0aec"
+    },
+    "argon": {
+      "url": "https://github.com/jerrykuku/luci-theme-argon.git",
+      "commit": "2d62d7f50fbb7c2d9bac7c1065fed5b0661e0658"
+    },
+    "quickstart": {
+      "url": "https://github.com/istoreos/quickstart.git",
+      "commit": "96006d9c3930715ebae56ac8fdb0c1fc97370a6b"
+    },
+    "packages-miniupnpd": {
+      "url": "https://github.com/immortalwrt/packages.git",
+      "commit": "aac448d2694378962936c3f2b5cb5b45b68f489f"
+    }
+  },
+  "profile": "20261213-r12"
+}

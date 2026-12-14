@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/destan19/OpenAppFilter",
+  "commit": "0814b87f57181ef238b9a21604c999e98de73cf2",
+  "source_version": "7.0.2",
+  "latest_tag": "v7.0.2",
+  "selection": "v7.0.2 official release source, pinned to immutable commit",
+  "kernel": "6.12.121",
+  "menu": "服务/应用过滤",
+  "default_service": "enabled at boot together with the bundled services; configured via the VPN/LuCI pages, no manual System/Startup step needed",
+  "patch_sha256": "9cd3dbdfdfcbd46a9db0e958f15cdc87e97b811bd92f529f5a0c138a834e71f7",
+  "runtime_tested": false,
+  "menu_alias": "removed; quickstart home card links to /admin/services/oaf directly"
+}

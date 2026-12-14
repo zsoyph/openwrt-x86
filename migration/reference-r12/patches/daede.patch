@@ -1,0 +1,42 @@
+diff --git a/dae/Makefile b/dae/Makefile
+index 6715eac..d63f600 100644
+--- a/dae/Makefile
++++ b/dae/Makefile
+@@ -20,7 +20,7 @@ PKG_MAINTAINER:=kenzok8
+ DAE_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
+ PKG_BUILD_DIR:=$(DAE_BUILD_DIR)/core
+ 
+-PKG_BUILD_DEPENDS:=golang/host bpf-headers
++PKG_BUILD_DEPENDS:=golang1.27/host bpf-headers
+ PKG_BUILD_PARALLEL:=1
+ PKG_BUILD_FLAGS:=no-mips16
+ 
+@@ -100,6 +100,7 @@ endef
+ 
+ define Build/Compile
+ 	( \
++		set -e ; \
+ 		pushd $(PKG_BUILD_DIR) ; \
+ 		export \
+ 		$(GO_GENERAL_BUILD_CONFIG_VARS) \
+diff --git a/daed/Makefile b/daed/Makefile
+index 3257d18..03f9eac 100644
+--- a/daed/Makefile
++++ b/daed/Makefile
+@@ -20,7 +20,7 @@ PKG_MAINTAINER:=kenzok8
+ DAED_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
+ PKG_BUILD_DIR:=$(DAED_BUILD_DIR)/wing
+ 
+-PKG_BUILD_DEPENDS:=golang/host bpf-headers
++PKG_BUILD_DEPENDS:=golang1.27/host bpf-headers
+ PKG_BUILD_PARALLEL:=1
+ PKG_BUILD_FLAGS:=no-mips16
+ 
+@@ -101,6 +101,7 @@ DAE_CFLAGS:= \
+ 
+ define Build/Compile
+ 	( \
++		set -e ; \
+ 		pushd $(PKG_BUILD_DIR) ; \
+ 		export \
+ 		$(GO_GENERAL_BUILD_CONFIG_VARS) \

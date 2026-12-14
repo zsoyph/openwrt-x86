@@ -1,0 +1,11 @@
+#!/bin/sh
+# QuickStart 0.18.0 ships the adapted binary and both Unix sockets.
+# Disarm the r11 rc.local guards by clearing only their old restore files.
+rm -f /root/quickstart.patched-immortal /root/quickstart.init.patched-immortal
+rm -f /root/oaf-single-menu/oaf.lua /root/oaf-single-menu/index.js /root/oaf-single-menu/main.htm
+rmdir /root/oaf-single-menu 2>/dev/null || true
+
+# A configuration-preserving upgrade can retain the old S92 startup link.
+/etc/init.d/quickstart disable
+/etc/init.d/quickstart enable || exit 1
+rm -f /tmp/luci-indexcache.*.json

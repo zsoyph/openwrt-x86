@@ -1,0 +1,41 @@
+diff --git a/network/services/quickstart/Makefile b/network/services/quickstart/Makefile
+index 0635cfe..3969667 100644
+--- a/network/services/quickstart/Makefile
++++ b/network/services/quickstart/Makefile
+@@ -85,7 +85,7 @@ endef
+ 
+ define Package/$(PKG_NAME)/install
+ 	$(INSTALL_DIR) $(1)/usr/sbin $(1)/etc/init.d $(1)/etc/uci-defaults $(1)/etc/hotplug.d/block $(1)/etc/config $(1)/usr/libexec/quickstart
+-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/quickstart.$(PKG_ARCH_quickstart) $(1)/usr/sbin/quickstart
++	$(INSTALL_BIN) $(TOPDIR)/files/usr/sbin/quickstart $(1)/usr/sbin/quickstart
+ 	$(INSTALL_BIN) ./files/quickstart.init $(1)/etc/init.d/quickstart
+ 	$(INSTALL_BIN) ./files/quickstart.uci-default $(1)/etc/uci-defaults/09-quickstart
+ 	$(INSTALL_BIN) ./files/quickstart.hotplug $(1)/etc/hotplug.d/block/09-quickstart
+@@ -97,6 +97,9 @@ define Package/$(PKG_NAME)/install
+ 	$(INSTALL_BIN) ./files/startdhns.hotplug $(1)/etc/hotplug.d/iface/21-startdhns
+ 	$(INSTALL_DIR) $(1)/usr/share/quickstart
+ 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/MANIFEST $(1)/usr/share/quickstart/MANIFEST
++	sed -i '/^quickstart\.x86_64=/d' $(1)/usr/share/quickstart/MANIFEST
++	printf 'quickstart.x86_64=' >> $(1)/usr/share/quickstart/MANIFEST
++	sha256sum $(1)/usr/sbin/quickstart | cut -d' ' -f1 >> $(1)/usr/share/quickstart/MANIFEST
+ 	$(INSTALL_DATA) ./files/manuf $(1)/usr/share/quickstart/manuf
+ 	$(INSTALL_DIR) $(1)/lib/upgrade/keep.d
+ 	$(INSTALL_DATA) ./files/quickstart.keep $(1)/lib/upgrade/keep.d/quickstart
+diff --git a/network/services/quickstart/files/quickstart.init b/network/services/quickstart/files/quickstart.init
+index 4c43946..a2c9354 100755
+--- a/network/services/quickstart/files/quickstart.init
++++ b/network/services/quickstart/files/quickstart.init
+@@ -1,6 +1,6 @@
+ #!/bin/sh /etc/rc.common
+ 
+-START=92
++START=42
+ USE_PROCD=1
+ 
+ start_service() {
+@@ -11,4 +11,5 @@ start_service() {
+ 	procd_set_param stderr 1
+ 	procd_set_param respawn
+ 	procd_close_instance
++	rm -f /tmp/luci-indexcache.*.json
+ }

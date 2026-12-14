@@ -1,0 +1,78 @@
+diff --git a/backend/service/guide_soft_source_store.go b/backend/service/guide_soft_source_store.go
+index 9ee7455..fe199fe 100644
+--- a/backend/service/guide_soft_source_store.go
++++ b/backend/service/guide_soft_source_store.go
+@@ -54,7 +54,9 @@ func (reader *defaultGuideSoftSourceReader) ReadCurrentSource(ctx context.Contex
+ 	}
+ 
+ 	normalizedURL := fmt.Sprintf("%v://%v/openwrt/", parsed.Scheme, parsed.Host)
+-	if strings.Contains(parsed.Host, "openwrt") {
++	if parsed.Path == "/immortalwrt/" {
++		normalizedURL = fmt.Sprintf("%v://%v/immortalwrt/", parsed.Scheme, parsed.Host)
++	} else if strings.Contains(parsed.Host, "openwrt") {
+ 		normalizedURL = fmt.Sprintf("%v://%v/", parsed.Scheme, parsed.Host)
+ 	}
+ 	source := resolveGuideSoftSourceByURL(normalizedURL)
+@@ -78,7 +80,7 @@ func readGuideSoftSourceFeedURL(path string) (string, error) {
+ }
+ 
+ func getApkDistFeedUrlByContent(content string) (string, error) {
+-	found := matchStringOnce(content, `(?m)^(https?:\/\/[^\/]*\/(openwrt\/)?).*\/base\/packages\.adb$`)
++	found := matchStringOnce(content, `(?m)^(https?:\/\/[^\/]*\/((?:openwrt|immortalwrt)\/)?).*\/base\/packages\.adb$`)
+ 	if found == nil {
+ 		return "", errors.New("apk feed not found")
+ 	}
+@@ -86,7 +88,7 @@ func getApkDistFeedUrlByContent(content string) (string, error) {
+ }
+ 
+ func getOpkgDistFeedUrlByContent(content string) (string, error) {
+-	found := matchStringOnce(content, `_base\s+(https?:\/\/[^\/]*\/(openwrt\/)?)`)
++	found := matchStringOnce(content, `_base\s+(https?:\/\/[^\/]*\/((?:openwrt|immortalwrt)\/)?)`)
+ 	if found == nil {
+ 		return "", errors.New("feed not found")
+ 	}
+@@ -125,7 +127,7 @@ func replaceGuideSoftSource(sourceURL, sourceFile, targetFile string) error {
+ 			return err
+ 		}
+ 	}
+-	urlRegex := regexp.MustCompile(`https?:\/\/[^\/]*\/(openwrt\/)?`)
++	urlRegex := regexp.MustCompile(`https?:\/\/[^\/]*\/((?:openwrt|immortalwrt)\/)?`)
+ 	newFeeds := urlRegex.ReplaceAllString(string(data), sourceURL)
+ 
+ 	fileMode := os.FileMode(0644)
+diff --git a/backend/service/guide_soft_source_types.go b/backend/service/guide_soft_source_types.go
+index b5c5765..86c13d0 100644
+--- a/backend/service/guide_soft_source_types.go
++++ b/backend/service/guide_soft_source_types.go
+@@ -18,7 +18,7 @@ var guideSoftSourceNames = []string{
+ 	"OpenWRT(HTTPS)",
+ 	"高校联合镜像站（智能选择最近大学镜像站）",
+ 	"南方科技大学",
+-	"清华大学",
++	"南京大学",
+ 	"中国科学技术大学",
+ 	"阿里云",
+ 	"腾讯云",
+@@ -29,7 +29,7 @@ var guideSoftSourceURLs = []string{
+ 	"https://downloads.openwrt.org/",
+ 	"https://mirrors.cernet.edu.cn/openwrt/",
+ 	"https://mirrors.sustech.edu.cn/openwrt/",
+-	"https://mirrors.tuna.tsinghua.edu.cn/openwrt/",
++	"https://mirror.nju.edu.cn/immortalwrt/",
+ 	"https://mirrors.ustc.edu.cn/openwrt/",
+ 	"https://mirrors.aliyun.com/openwrt/",
+ 	"https://mirrors.cloud.tencent.com/openwrt/",
+diff --git a/backend/service/network-online.go b/backend/service/network-online.go
+index bd596cd..255b39b 100644
+--- a/backend/service/network-online.go
++++ b/backend/service/network-online.go
+@@ -131,7 +131,8 @@ func getApkDistFeedUrlForCheck() (string, error) {
+ 	if found == nil {
+ 		return "", errors.New("apk feed not found")
+ 	}
+-	return found[1] + ".asc", nil
++	// APK indexes carry their own signature. Probe the index, as used by apk.
++	return found[1], nil
+ }
+ 
+ func getOpkgDistFeedUrlForCheck() (string, error) {

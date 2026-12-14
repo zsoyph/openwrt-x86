@@ -1,0 +1,23 @@
+{
+  "status": "migration-planned-not-build-ready",
+  "distribution": "OpenWrt main custom snapshot",
+  "kernel": "6.18.67",
+  "repositories": {
+    "core": {
+      "url": "https://github.com/openwrt/openwrt.git",
+      "commit": "ff8b0ea7cfcda74e93ed98232e7201299488f2e7"
+    },
+    "packages": {
+      "url": "https://github.com/openwrt/packages.git",
+      "commit": "2cdd21341ffaff7d5c3f77776962ab0100c2267f"
+    },
+    "luci": {
+      "url": "https://github.com/openwrt/luci.git",
+      "commit": "87d7143d757972ffe29e266bb2f84a26cec22b51"
+    },
+    "routing": {
+      "url": "https://github.com/openwrt/routing.git",
+      "commit": "ea8633da9c461a9bdc62a0323439d31180762e03"
+    }
+  }
+}
