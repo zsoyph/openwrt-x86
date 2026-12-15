@@ -1,0 +1,122 @@
+name: Build OpenWrt x86 618 Linux 6.18.67
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-openwrt.yml'
+      - 'migration/**'
+      - 'configs/**'
+      - 'files/**'
+      - 'patches/**'
+      - 'translations/**'
+      - 'scripts/**'
+      - 'sources.lock.json'
+      - 'honk.lock.json'
+      - 'oaf.lock.json'
+      - 'updates.lock.json'
+      - 'overlays/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openwrt-x86-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 618 Linux 6.18.67 / x86-64 / BIOS + UEFI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      TZ: Asia/Shanghai
+      BUILD_JOBS: '4'
+    steps:
+      - name: Checkout build project
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Check project inputs
+        run: |
+          python3 scripts/check-inputs.py
+          python3 -m compileall -q scripts
+          bash -n scripts/build.sh migration/reference-r12/scripts/install-dependencies.sh
+
+      - name: Prepare hosted runner disk
+        run: |
+          # Only preinstalled SDKs in this disposable GitHub-hosted VM are removed.
+          test "$GITHUB_ACTIONS" = true
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache /usr/share/swift
+          df -h .
+          available=$(df --output=avail -BG . | tail -1 | tr -dc '0-9')
+          test "$available" -ge 55 || { echo 'Need at least 55 GiB free for this full plugin build'; exit 1; }
+
+      - name: Install dependencies and check host eBPF compiler
+        run: bash migration/reference-r12/scripts/install-dependencies.sh
+
+      - name: Recreate locked sources, patches, menus and configuration
+        run: |
+          mkdir -p logs
+          set -o pipefail
+          python3 scripts/prepare.py 2>&1 | tee logs/prepare.log
+
+      - name: Restore source download cache
+        id: downloads
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: work/openwrt/dl
+          key: x86-618-downloads-${{ hashFiles('sources.lock.json', 'configs/x86-64.config') }}-${{ github.run_id }}
+          restore-keys: |
+            x86-618-downloads-${{ hashFiles('sources.lock.json', 'configs/x86-64.config') }}-
+            x86-618-downloads-
+
+      - name: Restore exact Rust distribution cache
+        id: rust-dist
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .cache/rust-dist
+          key: rust-dist-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('sources.lock.json', 'migration/checksums.json', 'configs/**', 'scripts/**') }}
+
+      - name: Download, compile and verify firmware
+        run: bash scripts/build.sh
+
+      - name: Save completed Rust distribution even if firmware later fails
+        if: always() && steps.rust-dist.outputs.cache-hit != 'true' && hashFiles('.cache/rust-dist/sha256.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .cache/rust-dist
+          key: rust-dist-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('sources.lock.json', 'migration/checksums.json', 'configs/**', 'scripts/**') }}
+
+      - name: Save source downloads even after a compilation failure
+        if: always() && steps.downloads.outcome == 'success'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: work/openwrt/dl
+          key: x86-618-downloads-${{ hashFiles('sources.lock.json', 'configs/x86-64.config') }}-${{ github.run_id }}
+
+      - name: Upload verified firmware, manifest and checksums
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: openwrt-main-x86-64-618-${{ github.run_number }}
+          path: output/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload this run's diagnostics
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: build-logs-618-${{ github.run_number }}
+          path: |
+            logs/
+            work/preparation.json
+            work/openwrt/.config
+            work/openwrt/logs/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+

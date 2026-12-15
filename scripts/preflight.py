@@ -11,6 +11,8 @@ lock = json.loads((root / 'sources.lock.json').read_text())
 report = {'kernel': lock['kernel'], 'repositories': {}, 'missing_apps': [],
           'firmware_compiled': False, 'runtime_tested': False}
 for name, source in lock['repositories'].items():
+    if name not in ('core', 'packages', 'luci', 'routing'):
+        continue
     target = work / name
     if not target.exists():
         subprocess.run(['git', 'init', str(target)], check=True)
