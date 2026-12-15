@@ -24,6 +24,9 @@ luci-theme-argon
 mihomo-meta
 xray-core
 sing-box
+simple-obfs-client
+shadowsocks-rust-sslocal
+shadowsocks-rust-ssserver
 openlist
 quickstart
 tailscale

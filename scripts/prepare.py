@@ -84,7 +84,7 @@ def main():
             transplant('compat-luci','luci',rel)
     # Preserve the original recipes for frozen backends, Go/Rust and overlay inputs.
     for rel in ['lang/golang','lang/rust','admin/netdata','utils/docker','utils/dockerd','net/samba4',
-                'net/adguardhome','net/sing-box','net/shadowsocks-rust']:
+                'net/adguardhome','net/sing-box','net/shadowsocks-rust','net/simple-obfs']:
         transplant('compat-packages','packages',rel)
     wanted=selected((ROOT/'migration/selected-packages.config').read_text())
     for recipe in paths['compat-packages'].glob('*/*/Makefile'):

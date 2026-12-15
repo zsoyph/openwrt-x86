@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: openwrt-x86-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
