@@ -43,7 +43,7 @@ jobs:
         run: |
           python3 scripts/check-inputs.py
           python3 -m compileall -q scripts
-          bash -n scripts/build.sh migration/reference-r12/scripts/install-dependencies.sh
+          bash -n scripts/build.sh scripts/install-dependencies.sh
 
       - name: Prepare hosted runner disk
         run: |
@@ -55,7 +55,7 @@ jobs:
           test "$available" -ge 55 || { echo 'Need at least 55 GiB free for this full plugin build'; exit 1; }
 
       - name: Install dependencies and check host eBPF compiler
-        run: bash migration/reference-r12/scripts/install-dependencies.sh
+        run: bash scripts/install-dependencies.sh
 
       - name: Recreate locked sources, patches, menus and configuration
         run: |

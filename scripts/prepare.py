@@ -13,17 +13,16 @@ PROJECT = ROOT / 'migration/reference-r12'
 
 
 def redirect_quickstart_oaf(luci):
-    assets = luci / 'luci/luci-app-quickstart/htdocs/luci-static/quickstart'
-    app = assets / 'app.js'
-    old_route = '/cgi-bin/luci/admin/services/appfilter'
-    text = app.read_text(encoding='utf-8')
-    assert text.count(old_route) == 1, 'QuickStart parental-control link changed upstream'
-    app.write_text(text.replace(old_route, '/cgi-bin/luci/admin/services/oaf'), encoding='utf-8')
-    index = assets / 'index.js'
-    text = index.read_text(encoding='utf-8')
-    text, count = re.subn(r'(\./app\.js\?v=[\w-]+)', r'\1-r12', text)
-    assert count == 1, 'QuickStart app import changed upstream'
-    index.write_text(text, encoding='utf-8')
+    app = luci / 'luci/luci-app-quickstart'
+    index = app / 'htdocs/luci-static/quickstart/index.js'
+    text = index.read_text()
+    old = '/cgi-bin/luci/admin/services/appfilter'
+    assert text.count(old) == 2
+    index.write_text(text.replace(old, '/cgi-bin/luci/admin/services/oaf'))
+    view = app / 'luasrc/view/quickstart/main.htm'
+    marker = '<%# ?v=PKG_VERSION %>'
+    assert view.read_text().count(marker) == 3
+    view.write_text(view.read_text().replace(marker, '?v=0.12.10-r1-owrt618'))
 
 
 def run(args, cwd):
@@ -109,10 +108,25 @@ def main():
                     shutil.copy2(source, target)
     shutil.copyfile(PROJECT / 'scripts/rust-dist-cache.py', paths['packages'] / 'lang/rust/rust-dist-cache.py')
     for patch in sorted((PROJECT / 'patches').glob('*.patch')):
-        if patch.stem=='core': continue
+        if patch.stem in {'core', 'nas-packages', 'nas-luci', 'quickstart'}: continue
         target = paths[patch.stem]
         run(['git', 'apply', '--check', str(patch)], target)
         run(['git', 'apply', str(patch)], target)
+    # OpenWrt unexports RUST* variables before entering package builds.
+    rust = paths['packages'] / 'lang/rust'
+    for file in (rust/'Makefile', rust/'rust-dist-cache.py'):
+        text = file.read_text()
+        assert 'RUST_DIST_CACHE' in text
+        file.write_text(text.replace('RUST_DIST_CACHE', 'OWRT_DIST_CACHE'))
+    # Netdata 1.38 predates C23 prototypes and forces C++11 with modern protobuf.
+    netdata = paths['packages'] / 'admin/netdata/Makefile'
+    text = netdata.read_text()
+    marker = 'define Build/Configure\n'
+    assert text.count(marker) == 1
+    netdata.write_text(text.replace(marker, marker +
+        "\t$(SED) 's/-std=c++11/-std=c++17/g' $(PKG_BUILD_DIR)/configure.ac\n"
+        "\tif [ -f $(PKG_BUILD_DIR)/configure ]; then $(SED) 's/-std=c++11/-std=c++17/g' $(PKG_BUILD_DIR)/configure; fi\n"
+        "\t$(SED) 's/ml_capable(localhost)/ml_capable()/g' $(PKG_BUILD_DIR)/database/sqlite/sqlite_aclk_node.c\n"))
     redirect_quickstart_oaf(paths['nas-luci'])
     po = core / 'feeds/luci/applications/luci-app-adguardhome/po/zh_Hans/adguardhome.po'
     po.parent.mkdir(parents=True, exist_ok=True)
@@ -155,6 +169,12 @@ def main():
                 link.unlink()
     shutil.copytree(PROJECT / 'files', core / 'files', dirs_exist_ok=True)
     (core/'files/etc/apk/repositories.d/distfeeds.list').unlink()
+    defaults = core / 'files/etc/uci-defaults/96-quickstart-nju'
+    defaults.unlink()
+    init = paths['nas-packages'] / 'network/services/quickstart/files/quickstart.init'
+    shutil.copyfile(ROOT / 'configs/quickstart.init', init)
+    init.chmod(0o755)
+    (defaults.parent/'96-quickstart').write_text('#!/bin/sh\n/etc/init.d/quickstart disable\n/etc/init.d/quickstart enable || exit 1\nrm -f /tmp/luci-indexcache.*.json\n')
     for file in (custom / 'luci-app-turboacc/root/etc').glob('*/*'):
         if file.is_file() and file.parent.name in ['init.d', 'uci-defaults']:
             file.chmod(0o755)
@@ -180,6 +200,7 @@ def main():
     (work/'preparation.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
     assert not missing, missing
+    assert 'CONFIG_USE_LLVM_HOST=y' in config.splitlines(), 'Missing host LLVM'
     assert not any('tables-legacy' in x for x in got)
     for key in ['CONFIG_TARGET_ROOTFS_PARTSIZE=4096','CONFIG_TARGET_KERNEL_PARTSIZE=128','CONFIG_KERNEL_DEBUG_INFO_BTF=y','CONFIG_KERNEL_CGROUP_BPF=y']:
         assert key in config,key

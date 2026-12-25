@@ -7,6 +7,8 @@ target=core/'bin/targets/x86/64'
 subprocess.run(['sha256sum','-c','sha256sums'],cwd=target,check=True)
 manifest=next(target.glob('*.manifest'))
 versions=dict(line.split(' - ',1) for line in manifest.read_text().splitlines())
+for name, expected in json.loads((root/'sources.lock.json').read_text())['quickstart_versions'].items():
+    assert versions.get(name)==expected,(name,versions.get(name),expected)
 apps=json.loads((root/'migration/selected-packages.json').read_text())['apps']
 required=set(apps)|set((root/'configs/required.list').read_text().split())
 assert required<=versions.keys(), sorted(required-versions.keys())

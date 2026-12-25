@@ -29,11 +29,11 @@
     },
     "nas-luci": {
       "url": "https://github.com/linkease/nas-packages-luci.git",
-      "commit": "4b5cec731597b60b9644635ca72983655d2aa58f"
+      "commit": "93e94175535c0b793300eacb3fe231601d0e87d8"
     },
     "nas-packages": {
       "url": "https://github.com/linkease/nas-packages.git",
-      "commit": "a3f9f1053732101739fcd832f98f8c999f9e7476"
+      "commit": "2fc436d5507bd90f00093fd4a94b93968acce32b"
     },
     "wrtbwmon-luci": {
       "url": "https://github.com/brvphoenix/luci-app-wrtbwmon.git",
@@ -97,10 +97,6 @@
       "url": "https://github.com/jerrykuku/luci-theme-argon.git",
       "commit": "2d62d7f50fbb7c2d9bac7c1065fed5b0661e0658"
     },
-    "quickstart": {
-      "url": "https://github.com/istoreos/quickstart.git",
-      "commit": "96006d9c3930715ebae56ac8fdb0c1fc97370a6b"
-    },
     "packages-miniupnpd": {
       "url": "https://github.com/immortalwrt/packages.git",
       "commit": "aac448d2694378962936c3f2b5cb5b45b68f489f"
@@ -118,5 +114,9 @@
       "commit": "db4c1779828a03e810994027f1e5e784155757d4"
     }
   },
-  "baseline": "openwrt-main-6.18.67"
+  "baseline": "openwrt-main-6.18.67",
+  "quickstart_versions": {
+    "quickstart": "0.13.0-r1",
+    "luci-app-quickstart": "0.12.10-r1"
+  }
 }
