@@ -106,7 +106,7 @@
     "luci-theme-argon": "3.2.1-r20261208"
   },
   "frozen_versions": {
-    "netdata": "1.38.1-r3",
+    "netdata": "1.33.1-8",
     "easytier-noweb": "2.7.0",
     "dockerd": "29.6.1-r1",
     "docker": "29.6.1-r1",

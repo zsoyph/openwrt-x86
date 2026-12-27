@@ -11,8 +11,8 @@ for service in appfilter bandix vlmcsd nikki wrtbwmon sqm mwan3 miniupnpd ddns d
         "/etc/init.d/$service" enable
     fi
 done
-# Netdata is the one exception: the feed 1.38 dashboard keeps stalling the
-# LuCI iframe (r9 history), so it stays off until the user opts in.
+# Netdata is the one exception: its dashboard keeps stalling the LuCI iframe
+# (r9 history), so it stays off until the user opts in.
 if [ -x /etc/init.d/netdata ]; then
     /etc/init.d/netdata disable
 fi

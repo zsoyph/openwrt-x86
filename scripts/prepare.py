@@ -82,12 +82,17 @@ def main():
         if (paths['compat-luci']/rel).is_dir() and (app in patched or not (paths['luci']/rel).exists()):
             transplant('compat-luci','luci',rel)
     # Preserve the original recipes for frozen backends, Go/Rust and overlay inputs.
-    for rel in ['lang/golang','lang/rust','admin/netdata','utils/docker','utils/dockerd','net/samba4',
+    # Netdata deliberately stays on the official OpenWrt recipe: ImmortalWrt 1.38.1
+    # pulls in ACLK/protobuf and conflicts with the official protobuf 29.5 / abseil
+    # error macro, whereas official 1.33.1 builds with --disable-cloud.
+    for rel in ['lang/golang','lang/rust','utils/docker','utils/dockerd','net/samba4',
                 'net/adguardhome','net/sing-box','net/shadowsocks-rust','net/simple-obfs']:
         transplant('compat-packages','packages',rel)
     wanted=selected((ROOT/'migration/selected-packages.config').read_text())
     for recipe in paths['compat-packages'].glob('*/*/Makefile'):
         rel=recipe.parent.relative_to(paths['compat-packages'])
+        if str(rel) == 'admin/netdata':
+            continue
         if recipe.parent.name in wanted and not (paths['packages']/rel).exists():
             transplant('compat-packages','packages',rel)
     updates = json.loads((PROJECT / 'updates.lock.json').read_text(encoding='utf-8'))
@@ -118,15 +123,6 @@ def main():
         text = file.read_text()
         assert 'RUST_DIST_CACHE' in text
         file.write_text(text.replace('RUST_DIST_CACHE', 'OWRT_DIST_CACHE'))
-    # Netdata 1.38 predates C23 prototypes and forces C++11 with modern protobuf.
-    netdata = paths['packages'] / 'admin/netdata/Makefile'
-    text = netdata.read_text()
-    marker = 'define Build/Configure\n'
-    assert text.count(marker) == 1
-    netdata.write_text(text.replace(marker, marker +
-        "\t$(SED) 's/-std=c++11/-std=c++17/g' $(PKG_BUILD_DIR)/configure.ac\n"
-        "\tif [ -f $(PKG_BUILD_DIR)/configure ]; then $(SED) 's/-std=c++11/-std=c++17/g' $(PKG_BUILD_DIR)/configure; fi\n"
-        "\t$(SED) 's/ml_capable(localhost)/ml_capable()/g' $(PKG_BUILD_DIR)/database/sqlite/sqlite_aclk_node.c\n"))
     redirect_quickstart_oaf(paths['nas-luci'])
     po = core / 'feeds/luci/applications/luci-app-adguardhome/po/zh_Hans/adguardhome.po'
     po.parent.mkdir(parents=True, exist_ok=True)

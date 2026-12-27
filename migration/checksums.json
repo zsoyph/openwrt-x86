@@ -7,7 +7,7 @@
   "migration/reference-r12/files/etc/uci-defaults/96-quickstart-nju": "e743e5ee28e11e56897b45ab1c509d7856ef744c91fda1afc9b8f81a1dcc1ecb",
   "migration/reference-r12/files/etc/uci-defaults/97-nic-plan": "9665276fbef90cf9c6f920247d7a8b7ad1ba33e1274b89a6300fe6b906a0c644",
   "migration/reference-r12/files/etc/uci-defaults/98-r2-flow-offload": "a4a070a6ec173f6708af79445385ec9f1d821a9755677f61679fb12c05579808",
-  "migration/reference-r12/files/etc/uci-defaults/99-custom-build-profile": "e1c4d46ee6d7d14bf72afcdd600183eee2106531cad6f64524356200f3ab690c",
+  "migration/reference-r12/files/etc/uci-defaults/99-custom-build-profile": "e32db25d9f561ead8415ea724510bd0a940f6d60e9553c0c5d91b0343b5e096c",
   "migration/reference-r12/files/usr/share/licenses/maofan/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "migration/reference-r12/files/usr/share/licenses/maofan/NOTICE": "15f5e3f52c1f422e88ec87808f5713c4a97a122dfa4543ad2496e7859a0ae0f2",
   "migration/reference-r12/honk.lock.json": "d7642cf7516e8c7708ce9923cc40518c53870357207f9c1f9e4e5fb6879a31bd",
@@ -65,7 +65,7 @@
   "migration/reference-r12/scripts/verify-output.py": "40fd89e6e7ab2dee5ec0102d87b5b3307476e9524309d749a3e70d33d4fa6a0c",
   "migration/reference-r12/sources.lock.json": "bc51175aadb96e50cf152a654eee336581e3b91dc3c1f51f4a4a90116ab927ed",
   "migration/reference-r12/translations/adguardhome.zh_Hans.po": "eaceae56c1a993d88affd16bb3db0c0c2f7593c932df2aba0a2a1a73deaa9dae",
-  "migration/reference-r12/updates.lock.json": "9b4e4f5cb168a3c2f0b479ec96cdcd327ce31cd68ada42f54891b5bd7f4645cb",
+  "migration/reference-r12/updates.lock.json": "9cd27082987ef08323c13cdc2595e43efd9263c60cc5a0d06d0d1b1238cf9b6f",
   "migration/selected-packages.config": "b4c106ca7ea8f6ea9eff50c61ecb51f6be8eed7170d56ae7d8e39f129a65862a",
   "migration/selected-packages.json": "894c5e1178090b82af37412f3c37a9d12bacbf02b503e41d0e44bc9eee4bce7c",
   "migration/source-archives.json": "394e3a5713698672f70367c0b94f278843bf344cb93ddd71acc9102222550e44"
